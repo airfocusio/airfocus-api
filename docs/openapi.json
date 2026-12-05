@@ -5643,6 +5643,45 @@
         "title": "FieldTypeInfo",
         "type": "object"
       },
+      "FieldTypeSettings": {
+        "description": "The settings object which corresponds to the type of the requested field, or it can be skipped if the requested field does not have any settings.\nThis schema shows all the available field-settings. See also the Field schema to learn about settings of each specific field type.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/FormSourceFieldTypeSettings"
+          },
+          {
+            "$ref": "#/components/schemas/InsightsFieldTypeSettings"
+          },
+          {
+            "$ref": "#/components/schemas/MilestoneFieldTypeSettings"
+          },
+          {
+            "$ref": "#/components/schemas/NumberFieldTypeSettings"
+          },
+          {
+            "$ref": "#/components/schemas/OkrConfidenceFieldSettings"
+          },
+          {
+            "$ref": "#/components/schemas/OkrTimePeriodFieldSettings"
+          },
+          {
+            "$ref": "#/components/schemas/PeopleFieldTypeSettings"
+          },
+          {
+            "$ref": "#/components/schemas/SelectFieldTypeSettings"
+          },
+          {
+            "$ref": "#/components/schemas/TextFieldTypeSettings"
+          },
+          {
+            "$ref": "#/components/schemas/TimePeriodFieldSettings"
+          },
+          {
+            "$ref": "#/components/schemas/VotingAppScoreFieldTypeSettings"
+          }
+        ],
+        "title": "FieldTypeSettings"
+      },
       "FieldValue": {
         "description": "The value of a custom field, in the shape defined by the type of the field it belongs to.",
         "oneOf": [
@@ -6026,6 +6065,13 @@
       },
       "FormSourceFieldValue": {
         "properties": {
+          "archivedTargets": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/FormsTargetItem"
+            },
+            "type": "array"
+          },
           "targets": {
             "default": [],
             "items": {
@@ -20435,42 +20481,7 @@
             "type": "boolean"
           },
           "settings": {
-            "description": "The settings object which corresponds to the type of the requested field, or it can be skipped if the requested field does not have any settings.\nThis schema shows all the available field-settings. See also the Field schema to learn about settings of each specific field type.",
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/FormSourceFieldTypeSettings"
-              },
-              {
-                "$ref": "#/components/schemas/InsightsFieldTypeSettings"
-              },
-              {
-                "$ref": "#/components/schemas/MilestoneFieldTypeSettings"
-              },
-              {
-                "$ref": "#/components/schemas/NumberFieldTypeSettings"
-              },
-              {
-                "$ref": "#/components/schemas/OkrConfidenceFieldSettings"
-              },
-              {
-                "$ref": "#/components/schemas/OkrTimePeriodFieldSettings"
-              },
-              {
-                "$ref": "#/components/schemas/PeopleFieldTypeSettings"
-              },
-              {
-                "$ref": "#/components/schemas/SelectFieldTypeSettings"
-              },
-              {
-                "$ref": "#/components/schemas/TextFieldTypeSettings"
-              },
-              {
-                "$ref": "#/components/schemas/TimePeriodFieldSettings"
-              },
-              {
-                "$ref": "#/components/schemas/VotingAppScoreFieldTypeSettings"
-              }
-            ]
+            "$ref": "#/components/schemas/FieldTypeSettings"
           }
         },
         "required": [
@@ -29476,7 +29487,7 @@
   },
   "info": {
     "title": "airfocus API",
-    "version": "1.0.0-beta.48.49.0"
+    "version": "1.0.0-beta.48.51.1"
   },
   "openapi": "3.1.0",
   "paths": {
