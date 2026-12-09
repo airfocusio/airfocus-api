@@ -11114,12 +11114,6 @@
           "alias": {
             "type": "string"
           },
-          "apps": {
-            "additionalProperties": {
-              "$ref": "#/components/schemas/ItemEmbedApp"
-            },
-            "type": "object"
-          },
           "attachmentCount": {
             "format": "int32",
             "type": "integer"
@@ -11174,7 +11168,6 @@
           "parents",
           "children",
           "progress",
-          "apps",
           "constraints",
           "watched",
           "linkCount",
@@ -11182,25 +11175,6 @@
           "attachmentCount"
         ],
         "title": "ItemEmbed",
-        "type": "object"
-      },
-      "ItemEmbedApp": {
-        "properties": {
-          "data": {},
-          "id": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "typeId": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "typeId",
-          "data"
-        ],
-        "title": "ItemEmbedApp",
         "type": "object"
       },
       "ItemEmbedIntegration": {
@@ -11924,12 +11898,6 @@
         "properties": {
           "alias": {
             "type": "string"
-          },
-          "apps": {
-            "additionalProperties": {
-              "$ref": "#/components/schemas/ItemEmbedApp"
-            },
-            "type": "object"
           },
           "attachmentCount": {
             "format": "int32",
@@ -17207,18 +17175,6 @@
         "title": "MoveDocumentToWorkspaceRequest",
         "type": "object"
       },
-      "NotificationSettingUpdateRequest": {
-        "properties": {
-          "settings": {
-            "$ref": "#/components/schemas/NotificationSettingsData"
-          }
-        },
-        "required": [
-          "settings"
-        ],
-        "title": "NotificationSettingUpdateRequest",
-        "type": "object"
-      },
       "NotificationSettings": {
         "properties": {
           "createdAt": {
@@ -20549,7 +20505,6 @@
               "creator",
               "description",
               "embed:alias",
-              "embed:apps",
               "embed:attachmentCount",
               "embed:children",
               "embed:commentCount",
@@ -22529,19 +22484,6 @@
           "_embedded"
         ],
         "title": "SelectFieldWithFieldEmbed",
-        "type": "object"
-      },
-      "SetClientSettingsRequest": {
-        "properties": {
-          "path": {
-            "type": "string"
-          },
-          "value": {}
-        },
-        "required": [
-          "value"
-        ],
-        "title": "SetClientSettingsRequest",
         "type": "object"
       },
       "SetWorkspaceStatusPresetRequest": {
@@ -26090,26 +26032,6 @@
         "title": "UpdateTeamFlagsRequest",
         "type": "object"
       },
-      "UpdateUserRequest": {
-        "properties": {
-          "avatarAttachmentId": {
-            "format": "uuid",
-            "type": "string"
-          },
-          "email": {
-            "type": "string"
-          },
-          "fullName": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "email",
-          "fullName"
-        ],
-        "title": "UpdateUserRequest",
-        "type": "object"
-      },
       "UpdateWorkspaceRequest": {
         "properties": {
           "alias": {
@@ -29487,7 +29409,7 @@
   },
   "info": {
     "title": "airfocus API",
-    "version": "1.0.0-beta.48.51.3"
+    "version": "1.0.0-beta.48.57.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -32589,75 +32511,11 @@
         "tags": [
           "Profile"
         ]
-      },
-      "put": {
-        "description": "Requirements:<br/>- auth-client scopes: \"profile\"",
-        "operationId": "updateProfile",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateUserRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/User"
-                }
-              }
-            },
-            "description": ""
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "code": "missing_token",
-                  "data": {},
-                  "message": "Access token is missing"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "If missing authentication token."
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "code": "forbidden",
-                  "data": {},
-                  "message": "Missing required access scope"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "If authenticated client does not have the required access scopes."
-          }
-        },
-        "security": [
-          {
-            "httpAuth": []
-          }
-        ],
-        "tags": [
-          "Profile"
-        ]
       }
     },
     "/api/profile/api-keys": {
       "get": {
-        "description": "Requirements:<br/>- auth-client scopes: \"profile\"<br/>- team features: \"api-keys\"",
+        "description": "Requirements:<br/>- auth-client scopes: \"api_keys\"<br/>- team features: \"api-keys\"",
         "operationId": "listApiKeys",
         "responses": {
           "200": {
@@ -32714,7 +32572,7 @@
         ]
       },
       "post": {
-        "description": "Requirements:<br/>- auth-client scopes: \"profile\"<br/>- team features: \"api-keys\"",
+        "description": "Requirements:<br/>- auth-client scopes: \"api_keys\"<br/>- team features: \"api-keys\"",
         "operationId": "createApiKey",
         "requestBody": {
           "content": {
@@ -32780,7 +32638,7 @@
     },
     "/api/profile/api-keys/{apiKeyId}": {
       "delete": {
-        "description": "Requirements:<br/>- auth-client scopes: \"profile\"<br/>- team features: \"api-keys\"",
+        "description": "Requirements:<br/>- auth-client scopes: \"api_keys\"<br/>- team features: \"api-keys\"",
         "operationId": "deleteApiKey",
         "parameters": [
           {
@@ -32826,127 +32684,6 @@
               }
             },
             "description": "If user's team does not have access to the required features, or authenticated client does not have the required access scopes."
-          }
-        },
-        "security": [
-          {
-            "httpAuth": []
-          }
-        ],
-        "tags": [
-          "Profile"
-        ]
-      }
-    },
-    "/api/profile/client-settings": {
-      "get": {
-        "description": "Requirements:<br/>- auth-client scopes: \"profile:read\"",
-        "operationId": "getClientSettings",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "path",
-            "required": false,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            },
-            "description": ""
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "code": "missing_token",
-                  "data": {},
-                  "message": "Access token is missing"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "If missing authentication token."
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "code": "forbidden",
-                  "data": {},
-                  "message": "Missing required access scope"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "If authenticated client does not have the required access scopes."
-          }
-        },
-        "security": [
-          {
-            "httpAuth": []
-          }
-        ],
-        "tags": [
-          "Profile"
-        ]
-      },
-      "put": {
-        "description": "Requirements:<br/>- auth-client scopes: \"profile\"",
-        "operationId": "setClientSettings",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SetClientSettingsRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": ""
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "code": "missing_token",
-                  "data": {},
-                  "message": "Access token is missing"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "If missing authentication token."
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "code": "forbidden",
-                  "data": {},
-                  "message": "Missing required access scope"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "If authenticated client does not have the required access scopes."
           }
         },
         "security": [
@@ -39193,101 +38930,6 @@
           }
         ],
         "summary": "Get notification settings of a user.",
-        "tags": [
-          "Notification Settings"
-        ]
-      },
-      "post": {
-        "description": "Requirements:<br/>- auth-client scopes: \"profile\"",
-        "operationId": "updateNotificationSettings",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/NotificationSettingUpdateRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/NotificationSettings"
-                }
-              }
-            },
-            "description": ""
-          },
-          "400": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "code": "not_found",
-                  "data": {},
-                  "message": "Unknown entity 'fe4c0f30-aa35-3c41-99f9-a5f69c8c4192'"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "If payload is invalid or resource does not exist."
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "code": "missing_token",
-                  "data": {},
-                  "message": "Access token is missing"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "If missing authentication token."
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "code": "forbidden",
-                  "data": {},
-                  "message": "Missing required access scope"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "If authenticated client does not have the required access scopes."
-          },
-          "default": {
-            "content": {
-              "application/json": {
-                "example": {
-                  "code": "unknown_error",
-                  "data": {},
-                  "message": "Server error"
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "If any other error happens."
-          }
-        },
-        "security": [
-          {
-            "httpAuth": []
-          }
-        ],
-        "summary": "Update notification settings of a user.",
         "tags": [
           "Notification Settings"
         ]
