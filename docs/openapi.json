@@ -723,6 +723,9 @@
           "onPremiseSecrets": {
             "$ref": "#/components/schemas/AzureDevopsIntegrationTypeSettingsAzureDevopsOnPremiseSecrets"
           },
+          "queryMode": {
+            "$ref": "#/components/schemas/AzureDevopsQueryMode"
+          },
           "removeExtraneous": {
             "type": "boolean"
           },
@@ -753,6 +756,10 @@
           },
           "twoWay": {
             "type": "boolean"
+          },
+          "wiql": {
+            "description": "A WIQL condition, joined with AND to the integration's project and area, e.g. `[System.WorkItemType] = 'Epic'`.",
+            "type": "string"
           }
         },
         "required": [
@@ -805,6 +812,16 @@
         ],
         "title": "AzureDevopsIntegrationTypeSettingsAzureDevopsSettingsSecrets",
         "type": "object"
+      },
+      "AzureDevopsQueryMode": {
+        "default": "search",
+        "description": "How the integration lists work items: with the `search` text or the `wiql` condition. `wiql` is recommended: Azure DevOps search returns at most 2000 work items and can miss recent changes. The default stays `search` for the integrations created before `wiql`.",
+        "enum": [
+          "search",
+          "wiql"
+        ],
+        "title": "AzureDevopsQueryMode",
+        "type": "string"
       },
       "BoardViewTypeSettings": {
         "properties": {
@@ -29409,7 +29426,7 @@
   },
   "info": {
     "title": "airfocus API",
-    "version": "1.0.0-beta.48.65.2"
+    "version": "1.0.0-beta.48.67.1"
   },
   "openapi": "3.1.0",
   "paths": {
